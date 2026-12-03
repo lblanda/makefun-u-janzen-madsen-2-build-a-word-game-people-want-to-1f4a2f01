@@ -1,0 +1,296 @@
+/* Syllable Smith — style.css
+   The forge look: charcoal iron, amber fire, cream letters. Everything a
+   player reads — clue, tiles, feedback — is large, high-contrast and centred,
+   so it stays readable when a screenshot is shrunk to a contact sheet. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #17130f;
+  color: #f5ead6;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#app {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 16px 20px 40px;
+  min-height: 100vh;
+}
+
+/* ---- top bar ---- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #4a3421;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #ffb347;
+}
+
+.stats { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.stat {
+  background: #2a2118;
+  border: 1px solid #6b4e2e;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.mute {
+  background: #2a2118;
+  color: #f5ead6;
+  border: 1px solid #6b4e2e;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ---- screens ---- */
+.screen { padding-top: 18px; }
+
+.kicker {
+  text-align: center;
+  letter-spacing: 4px;
+  font-size: 13px;
+  color: #d99a4e;
+  margin: 8px 0 0;
+}
+
+.game-title {
+  text-align: center;
+  font-size: 56px;
+  margin: 6px 0 4px;
+  color: #ffb347;
+  text-shadow: 0 3px 0 #7a3c00;
+}
+
+.tagline {
+  text-align: center;
+  font-size: 20px;
+  font-style: italic;
+  color: #e8d5b5;
+  margin: 0 0 20px;
+}
+
+/* ---- title screen ---- */
+.twist, .howto {
+  background: #241b12;
+  border: 1px solid #6b4e2e;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 0 0 16px;
+}
+
+.twist h2, .howto h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #ffb347;
+}
+
+.twist p { font-size: 17px; line-height: 1.5; margin: 0; }
+
+.steps { margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.65; }
+
+.controls { font-size: 14px; color: #cbb28a; margin: 12px 0 0; }
+
+.big-button {
+  display: block;
+  margin: 20px auto 8px;
+  background: linear-gradient(#ff9d2e, #e07b00);
+  color: #241300;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 34px;
+  font-size: 21px;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #7a3c00;
+}
+
+.big-button:hover { filter: brightness(1.08); }
+.big-button:active { transform: translateY(2px); box-shadow: 0 2px 0 #7a3c00; }
+
+.footnote { text-align: center; color: #a98f68; font-size: 14px; }
+
+/* ---- playing screen ---- */
+.clue-card {
+  background: #241b12;
+  border: 2px solid #ffb347;
+  border-radius: 12px;
+  padding: 14px 20px;
+  text-align: center;
+}
+
+.clue-label { margin: 0 0 6px; font-size: 14px; letter-spacing: 2px; color: #d99a4e; }
+.clue { margin: 0; font-size: 26px; font-style: italic; line-height: 1.35; }
+.clue-meta { margin: 8px 0 0; font-size: 14px; color: #cbb28a; }
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+
+.sparks { font-size: 18px; }
+.spark { font-size: 22px; margin-left: 4px; }
+.spark.lit { color: #ffb347; text-shadow: 0 0 10px #ff8c00; }
+.spark.out { color: #5a4632; }
+
+.timer { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 220px; }
+.timer-label { font-size: 18px; }
+.timer-bar {
+  flex: 1;
+  height: 12px;
+  background: #2a2118;
+  border: 1px solid #6b4e2e;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.timer-fill { height: 100%; background: #7bc47f; transition: width 1s linear; }
+.timer-fill.low { background: #e05d44; }
+.timer-text { font-size: 15px; min-width: 34px; text-align: right; }
+
+.anvil {
+  background: #2b2b30;
+  border: 2px solid #55555e;
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.anvil-label, .tray-label {
+  margin: 0 0 10px;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #b9b3a8;
+}
+
+.slots { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+.slot {
+  min-width: 96px;
+  padding: 12px 10px;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-align: center;
+  background: #17171a;
+  border: 2px dashed #6e6e78;
+  border-radius: 10px;
+  color: #8a857e;
+}
+
+.slot.filled {
+  background: #3d2c12;
+  border: 2px solid #ffb347;
+  color: #ffd9a0;
+}
+
+.small-button {
+  margin-top: 12px;
+  background: #3a2c1c;
+  color: #f5ead6;
+  border: 1px solid #6b4e2e;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.small-button:disabled { opacity: 0.4; cursor: default; }
+
+.tray { margin-top: 16px; text-align: center; }
+
+.tiles { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+.tile {
+  position: relative;
+  min-width: 92px;
+  padding: 16px 14px 14px;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-family: inherit;
+  color: #241300;
+  background: linear-gradient(#ffd98a, #f0a832);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #8a5a00;
+}
+
+.tile:hover:not(:disabled) { filter: brightness(1.07); }
+.tile:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #8a5a00; }
+.tile.used { opacity: 0.25; cursor: default; box-shadow: none; }
+
+.key-hint {
+  position: absolute;
+  top: 3px;
+  right: 7px;
+  font-size: 11px;
+  color: #7a4d00;
+}
+
+.message { text-align: center; font-size: 17px; min-height: 24px; margin: 16px 0 0; }
+.message.good { color: #9ed69b; }
+.message.bad { color: #f0917c; }
+.message.hint { color: #cbb28a; }
+
+/* ---- round end + results ---- */
+.round-end, .results-screen { text-align: center; }
+
+.end-title { font-size: 40px; color: #ffb347; margin: 24px 0 6px; }
+.end-word { font-size: 44px; font-weight: bold; letter-spacing: 4px; margin: 0 0 6px; }
+.end-clue { font-size: 18px; font-style: italic; color: #e8d5b5; }
+.end-gain { font-size: 26px; color: #9ed69b; font-weight: bold; }
+
+.final-score { font-size: 34px; font-weight: bold; color: #ffd9a0; margin: 4px 0 18px; }
+
+.result-stats {
+  max-width: 420px;
+  margin: 0 auto 8px;
+  background: #241b12;
+  border: 1px solid #6b4e2e;
+  border-radius: 12px;
+  padding: 8px 20px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #4a3421;
+  font-size: 17px;
+}
+
+.result-row:last-child { border-bottom: none; }
+.result-value { font-weight: bold; color: #ffb347; }
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
